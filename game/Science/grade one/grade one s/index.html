@@ -1,0 +1,92 @@
+<!DOCTYPE html><html><head>
+  <meta charset="UTF-8">
+  <title>Animal Classification Game</title>
+  <!-- write your code here -->
+  <style>
+    #animation_container, #_preload_div_ {
+    position:absolute;
+    margin:auto;
+    left:0;right:0;
+    top:0;bottom:0;
+    }
+  </style>
+  <script src="js/createjs-2015.11.26.min.js"></script>
+  <script src="js/animalclassificationgame.js"></script>
+  <script>
+  var canvas, stage, exportRoot, anim_container, dom_overlay_container, fnStartAnimation;
+  function init() {
+    canvas = document.getElementById("canvas");
+    anim_container = document.getElementById("animation_container");
+    dom_overlay_container = document.getElementById("dom_overlay_container");
+    var comp=AdobeAn.getComposition("9197BF0A4B244942B114190D1BFC247A");
+    var lib=comp.getLibrary();
+    var loader = new createjs.LoadQueue(true);
+    loader.installPlugin(createjs.Sound);
+    loader.setMaxConnections(10);
+    loader.addEventListener("fileload", function(evt){handleFileLoad(evt,comp)});
+    loader.addEventListener("complete", function(evt){handleComplete(evt,comp)});
+    loader.loadManifest(
+      [
+      {src:"sounds/phasehi.mp3", id:"phasehi"},
+      {src:"sounds/quick-schwink.mp3", id:"quick-schwink"},
+      {src:"sounds/smoothhiphase.mp3", id:"smoothhiphase"},
+      {src:"sounds/con_1.mp3", id:"con_1"},
+      {src:"sounds/con_2.mp3", id:"con_2"},
+      {src:"sounds/con_3.mp3", id:"con_3"},
+      {src:"sounds/con_4.mp3", id:"con_4"},
+      {src:"sounds/con_5.mp3", id:"con_5"},
+      {src:"sounds/yougotallofthem.mp3", id:"yougotallofthem"},
+      {src:"sounds/kidscheer.mp3", id:"kidscheer"}
+      ]
+    );
+  }
+  function handleFileLoad(evt, comp) {
+    var images=comp.getImages();	
+    if (evt && (evt.item.type == "image")) { images[evt.item.id] = evt.result; }	
+  }
+  function handleComplete(evt,comp) {
+    //This function is always called, irrespective of the content. You can use the variable "stage" after it is created in token create_stage.
+    var lib=comp.getLibrary();
+    var ss=comp.getSpriteSheet();
+    var preloaderDiv = document.getElementById("_preload_div_");
+    preloaderDiv.style.display = 'none';
+    canvas.style.display = 'block';
+    exportRoot = new lib.animalclassificationgame();
+    stage = new lib.Stage(canvas);	
+    stage.enableMouseOver();
+    createjs.Touch.enable(stage);
+    //Registers the "tick" event listener.
+    fnStartAnimation = function() {
+      stage.addChild(exportRoot);
+      createjs.Ticker.setFPS(lib.properties.fps);
+      createjs.Ticker.addEventListener("tick", stage);
+    }	    
+    //Code to support hidpi screens and responsive scaling.
+    //AdobeAn.makeResponsive(true,'both',false,1,[canvas,preloaderDiv,anim_container,dom_overlay_container]);	
+    if( window.navigator.userAgent.match(/(iPhone|iPod|iPad|Android|BlackBerry)/i) ) {
+      AdobeAn.makeResponsive(true,'both',true,1,[canvas,preloaderDiv,anim_container,dom_overlay_container]);	
+    }else{
+      AdobeAn.makeResponsive(false,'both',true,1,[canvas,preloaderDiv,anim_container,dom_overlay_container]);
+    }
+    AdobeAn.compositionLoaded(lib.properties.id);
+    fnStartAnimation();
+  }
+  function playSound(id, loop) {
+    //createjs.Sound.stop();
+    //console.info("playSound: " + id);
+    return createjs.Sound.play(id, createjs.Sound.INTERRUPT_EARLY, 0, 0, loop);
+  }
+  </script>
+  <!-- write your code here -->
+  </head>
+
+  
+  <body onload="init();" style="margin:0px; background-color:rgba(0, 0, 255, 1.00);">
+    <div id="animation_container" style="background-color:rgba(255, 255, 255, 1.00); width:960px; height:640px">
+      <canvas id="canvas" width="960" height="640" style="position: absolute; display: none; background-color:rgba(255, 255, 255, 1.00);"></canvas>
+      <div id="dom_overlay_container" style="pointer-events:none; overflow:hidden; width:960px; height:640px; position: absolute; left: 0px; top: 0px; display: none;">
+      </div>
+    </div>
+      <div id="_preload_div_" style="position:absolute; top:0; left:0; display: inline-block; height:640px; width: 960px; text-align: center;">	<span style="display: inline-block; height: 100%; vertical-align: middle;"></span>	<img src="images/_preloader.gif" style="vertical-align: middle; max-height: 100%"></div>
+  
+  </body></html>

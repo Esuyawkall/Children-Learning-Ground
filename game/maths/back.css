@@ -1,0 +1,40 @@
+body{
+    scroll-behavior: smooth;
+    background-color: rgba(0, 0, 255, 0.5); /* Blue background with 50% transparency */
+    box-shadow: 0 0 20px 10px rgba(0, 0, 255, 0.5); /* Blue glowing effect */
+    background-image: linear-gradient(to top, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0)); /* Transparent gradient */
+    background-image: url('../../../../../image/brain.png'), 
+                      url('../../../../../image/quiz.png'),
+                      url('../../../../../image/quiz (1).png'),
+                      url('../../../../../image/quiz (2).png'),
+                      url('../../../../../image/speech-bubble.png'),
+                      url('../../../../../image/quiz (4).png'),
+                      url('../../../../../image/trophy.png'),
+                      url('../../../../../image/answer.png'),
+                      url('../../../../../image/ask.png'),
+                      url('../../../../../image/idea.png');
+    background-size: 50px;
+    box-sizing:border-box;
+    background-repeat: no-repeat; 
+    background-origin: content-box; /* Ensure that background images are applied to the content box */
+    background-clip: content-box; /* Ensure that background images do not extend beyond the content box */
+  }
+  body::-webkit-scrollbar{
+    display: none;
+}
+  body {
+    background-position:
+        top 20px right 20px,
+        top 20px left 20px,
+        top 200px right 200px,
+        top 600px right 200px,
+        top 400px left 20px,
+        top 600px left 200px,
+        top 400px right 20px,
+        top 200px left 200px,
+        top 800px right 20px,
+        top 800px left 20px ;
+  }
+#animation_container{
+    padding: 10px;
+}

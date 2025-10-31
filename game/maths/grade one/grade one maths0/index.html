@@ -1,0 +1,117 @@
+<!DOCTYPE html> 
+<html> 
+<head> 
+    <title>የግምት ጨዋታ</title> 
+    <link rel="stylesheet" href="style3.css" /> 
+    <script src="game3.js"></script>
+    <button class="arrow-button left" onclick="goBack()">ወደ ኋላ</button>
+    <button class="arrow-button right" onclick="goForward()">ወደ ፊት</button>
+</head> 
+<body > 
+    <div class="card2" style= "background-color:#f9f9f9;">
+        <h1>ውጤት: <span id="score">0</span></h1>
+    </div>
+    <div class="card">
+        <h1 id="mainTitle">የሰው ቁጥር ገምት </h1>
+        <div id="image-container">
+            <img src="" id="animal-image" alt="Animal Image">
+        </div>
+        <div id="guess-container">
+            <p id="current-guess"></p>
+            <p id="result"></p>
+        </div>
+        <div id="input-container">
+            <label for="letter-input">ግምት: </label>
+            <input type="text" maxlength="1" id="letter-input"> 
+            <button onclick="guessLetter()">አስገባ</button> 
+        </div>
+        <div id="buttonsContainer">
+            <button class="letter"></button>
+            <button class="letter"></button>
+            <button class="letter"></button>
+            <button class="letter"></button>
+            <button class="letter"></button>
+            <button class="letter"></button>
+            <button class="letter"></button>
+          </div>
+        <button id="changeLetters" onclick="nextAnimal(),assignLettersToButtons(randomLetters)">ቀጣይ</button>
+    </div> 
+    <div class="card2" id="facts-container">
+        <h1 class="title">ማብራርያ</h1>
+        <h4 id="animal-facts"></h4>
+    </div>
+      <script>
+       document.addEventListener('DOMContentLoaded', function() {
+    const letterSets = [
+        ['4', '5', '1', '7', '3', '2', '6'],
+        ['4', '5', '1', '7', '3', '2', '6'],
+        ['4', '5', '1', '7', '3', '2', '6'],
+        ['4', '5', '1', '7', '3', '2', '6'],
+        ['4', '5', '1', '7', '3', '2', '6'],
+        ['4', '5', '1', '7', '3', '2', '6'],
+        ['4', '5', '1', '7', '3', '2', '6'],
+    ];
+
+    let currentLetterSetIndex = 0;
+
+    function getNextLetterSet() {
+        const nextLetterSet = letterSets[currentLetterSetIndex];
+        currentLetterSetIndex = (currentLetterSetIndex + 1) % letterSets.length;
+        return nextLetterSet;
+    }
+
+    function shuffle(array) {
+        for (let i = array.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [array[i], array[j]] = [array[j], array[i]];
+        }
+        return array;
+    }
+
+    function assignLettersToButtons(letters) {
+        const buttons = document.querySelectorAll('.letter');
+        buttons.forEach((button, index) => {
+            button.textContent = letters[index];
+        });
+    }
+
+    const initialLetters = getNextLetterSet();
+    const shuffledInitialLetters = shuffle([...initialLetters]); // Shuffle the initial letter set
+    assignLettersToButtons(shuffledInitialLetters);
+
+    document.getElementById('changeLetters').addEventListener('click', function() {
+        const randomLetters = getNextLetterSet();
+        assignLettersToButtons(shuffle([...randomLetters])); // Shuffle the letters for the next set
+    });
+
+    const buttons = document.querySelectorAll('.letter');
+    buttons.forEach(button => {
+        button.addEventListener('click', function() {
+            const letterInput = document.getElementById("letter-input");
+            letterInput.value = this.textContent;
+        });
+    });
+});
+
+      </script>
+</body> 
+<script>
+    function goBack() {
+        animateArrow('.left');
+        window.history.back();
+    }
+
+    function goForward() {
+        animateArrow('.right');
+        window.history.forward();
+    }
+
+    function animateArrow(selector) {
+        const arrowButton = document.querySelector(selector);
+        arrowButton.style.transform = 'scale(1.2)';
+        setTimeout(() => {
+            arrowButton.style.transform = 'scale(1)';
+        }, 300);
+    }
+</script>
+</html>

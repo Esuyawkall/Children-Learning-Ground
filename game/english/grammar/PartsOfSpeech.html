@@ -1,0 +1,107 @@
+<!DOCTYPE html><html><head>
+<meta charset="UTF-8">
+<title>PartsOfSpeech</title>
+<!-- write your code here -->
+<style>
+  #animation_container, #_preload_div_ {
+	position:absolute;
+	margin:auto;
+	left:0;right:0;
+	top:0;bottom:0;
+  }
+</style>
+<script src="js/createjs-2015.11.26.min.js"></script>
+<script src="js/PartsOfSpeech.js"></script>
+<script>
+var canvas, stage, exportRoot, anim_container, dom_overlay_container, fnStartAnimation;
+function init() {
+	canvas = document.getElementById("canvas");
+	anim_container = document.getElementById("animation_container");
+	dom_overlay_container = document.getElementById("dom_overlay_container");
+	var comp=AdobeAn.getComposition("52D1031E0DF55747B3AE3AC1A02CB5B2");
+	var lib=comp.getLibrary();
+	var loader = new createjs.LoadQueue(false);
+	loader.installPlugin(createjs.Sound);
+	var loader = new createjs.LoadQueue(true);
+	loader.installPlugin(createjs.Sound);
+	loader.setMaxConnections(30);
+	loader.addEventListener("fileload", function(evt){handleFileLoad(evt,comp)});
+	loader.addEventListener("complete", function(evt){handleComplete(evt,comp)});
+	loader.loadManifest(
+		[
+		{src:"sounds/robot_fly.mp3", id:"robot_fly"},
+		{src:"sounds/scroll44.mp3", id:"scroll44"},
+		{src:"sounds/smooth_scroll051.mp3", id:"smooth_scroll051"},
+		{src:"sounds/sleep.mp3", id:"sleep"},
+		{src:"sounds/laugh_cloud_wind.mp3", id:"laugh_cloud_wind"},
+		{src:"sounds/whoosh.mp3", id:"whoosh"},
+		{src:"sounds/robot_laugh_3.mp3", id:"robot_laugh_3"},
+		{src:"sounds/robot_laugh_2.mp3", id:"robot_laugh_2"},
+		{src:"sounds/robot_laugh_1.mp3", id:"robot_laugh_1"},
+		{src:"sounds/egg_hop_2.mp3", id:"egg_hop_2"},
+		{src:"sounds/egg_hop_1.mp3", id:"egg_hop_1"},
+		{src:"sounds/laugh_cloud.mp3", id:"laugh_cloud"},
+		{src:"sounds/rustling1.mp3", id:"rustling1"},
+		{src:"sounds/robot_fly.mp3", id:"robot_fly"},
+		{src:"sounds/light_plug.mp3", id:"light_plug"},
+		{src:"sounds/curtains.mp3", id:"curtains"},
+		{src:"sounds/rustling2.mp3", id:"rustling2"},
+		{src:"sounds/bounce1.mp3", id:"bounce1"},
+		{src:"sounds/robot_run.mp3", id:"robot_run"},
+		{src:"sounds/robot.mp3", id:"robot"},
+		{src:"sounds/bounce.mp3", id:"bounce"},
+		{src:"sounds/cloud_bounce3.mp3", id:"cloud_bounce3"},
+		{src:"sounds/cloud_bounce4.mp3", id:"cloud_bounce4"},
+		{src:"sounds/cloud_bounce1.mp3", id:"cloud_bounce1"},
+		{src:"sounds/cloud_bounce2.mp3", id:"cloud_bounce2"},
+		{src:"sounds/Orchestra_Tune_Up.mp3", id:"Orchestra_Tune_Up"},
+		{src:"sounds/cheering.mp3", id:"cheering"}
+		]
+	);
+}
+function handleFileLoad(evt, comp) {
+	var images=comp.getImages();	
+	if (evt && (evt.item.type == "image")) { images[evt.item.id] = evt.result; }	
+}
+function handleComplete(evt,comp) {
+	//This function is always called, irrespective of the content. You can use the variable "stage" after it is created in token create_stage.
+	var lib=comp.getLibrary();
+	var ss=comp.getSpriteSheet();
+	var queue = evt.target;
+	var ssMetadata = lib.ssMetadata;
+	for(i=0; i<ssMetadata.length; i++) {
+		ss[ssMetadata[i].name] = new createjs.SpriteSheet( {"images": [queue.getResult(ssMetadata[i].name)], "frames": ssMetadata[i].frames} )
+	}
+	var preloaderDiv = document.getElementById("_preload_div_");
+	preloaderDiv.style.display = 'none';
+	canvas.style.display = 'block';
+	exportRoot = new lib.PartsOfSpeech();
+	stage = new lib.Stage(canvas);
+	stage.enableMouseOver();
+	createjs.Touch.enable(stage);
+	//Registers the "tick" event listener.
+	fnStartAnimation = function() {
+		stage.addChild(exportRoot);
+		createjs.Ticker.setFPS(lib.properties.fps);
+		createjs.Ticker.addEventListener("tick", stage);
+	}	    
+	//Code to support hidpi screens and responsive scaling.
+	AdobeAn.makeResponsive(true,'both',true,1,[canvas,preloaderDiv,anim_container,dom_overlay_container]);	
+	AdobeAn.compositionLoaded(lib.properties.id);
+	fnStartAnimation();
+}
+function playSound(id, loop) {
+	return createjs.Sound.play(id, createjs.Sound.INTERRUPT_EARLY, 0, 0, loop);
+}
+</script>
+<!-- write your code here -->
+</head>
+<body onload="init();" style="margin:0px;">
+	<div id="animation_container" style="background-color:rgba(153, 102, 102, 1.00); width:100%; height:100%">
+		<canvas id="canvas" width="800" height="560" style="position: absolute; display: none; background-color:rgba(153, 102, 102, 1.00);"></canvas>
+		<div id="dom_overlay_container" style="pointer-events:none; overflow:hidden; width:800px; height:560px; position: absolute; left: 0px; top: 0px; display: none;">
+		</div>
+	</div>
+    <div id="_preload_div_" style="position:absolute; top:0; left:0; display: inline-block; height:560px; width: 800px; text-align: center;">	<span style="display: inline-block; height: 100%; vertical-align: middle;"></span>	<img src="images/_preloader.gif" style="vertical-align: middle; max-height: 100%"></div>
+
+</body></html>

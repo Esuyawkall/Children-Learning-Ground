@@ -1,0 +1,184 @@
+body {
+  font-family: "Madimi One", sans-serif;
+  margin: 0;
+  padding: 0;
+  position: relative;
+  font-weight: 400;
+  font-style: normal;
+  background-color: rgba(0, 0, 255, 0.5); /* Blue background with 50% transparency */
+  box-shadow: 0 0 20px 10px rgba(0, 0, 255, 0.5); /* Blue glowing effect */
+  background-image: linear-gradient(to bottom, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0)); /* Transparent gradient */
+  background-image: url('image/brain.png'), 
+                    url('image/quiz.png'),
+                    url('image/quiz (1).png'),
+                    url('image/quiz (2).png'),
+                    url('image/speech-bubble.png'),
+                    url('image/quiz (4).png'),
+                    url('image/trophy.png'),
+                    url('image/answer.png'),
+                    url('image/ask.png'),
+                    url('image/idea.png');
+  background-size: 50px;
+  box-sizing:border-box;
+  background-repeat: no-repeat; 
+  background-origin: content-box; /* Ensure that background images are applied to the content box */
+  background-clip: content-box; /* Ensure that background images do not extend beyond the content box */
+}
+body {
+  background-position:
+      top 20px right 20px,
+      top 20px left 20px,
+      top 20px center,
+      bottom 20px right 20px,
+      bottom 20px left 20px,
+      bottom 20px center,
+      top 20px right 500px,
+      top 20px left 500px,
+      bottom 20px right 500px,
+      bottom 20px left 500px ;
+}
+
+
+.container {
+  max-width: 100%;
+  margin: 100px auto 100px auto;
+  padding: 30px;
+  background-color: #8e44ad;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+h1 {
+  text-align: center;
+  color: #333;
+}
+
+#quiz {
+  background-color: #8e44ad;
+  padding: 30px;
+  border-radius: 15px;
+}
+
+#question {
+  margin-bottom: 20px;
+  color: #fff;
+  font-size: 50px;
+}
+
+#result {
+  margin-top: 20px;
+  text-align: center;
+  font-weight: bold;
+  color: #fff; /* Text color */
+}
+.card-container {
+  display: flex;
+  flex-direction: row; /* Display cards side by side */
+  flex-wrap: wrap;
+  justify-content: center; /* Center cards horizontally */
+}
+
+.card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 200px; /* Adjust as needed */
+  height: 200px; /* Making cards square */
+  margin-bottom: 20px;
+  margin-left: 25px;
+  padding: 20px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: -6px 8px 10px 5px rgba(0, 0, 0, 0.2); /* Outer shadow */
+
+}
+
+.card:hover {
+  background-color: #4caf50;
+  color: #fff;
+  transform: scale(1.1);
+  box-shadow: -6px 8px 20px 10px rgba(0, 0, 0, 0.3); /* Pop out shadow on hover */
+}
+#quiz {
+  text-align: center; /* Center align the questions */
+  font-size: 30px;
+}
+.nav-buttons {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20px;
+}
+
+.nav-button {
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.nav-button:hover {
+  transform: scale(2.2);
+}
+
+.nav-button img {
+  width: 50px;
+  height: 50px;
+}
+.user-profile {
+  position: absolute;
+  top: 20px; /* Adjust top position */
+  right: 20px; /* Adjust right position */
+  margin-right: 30px;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  overflow: hidden; /* Ensure the image stays within the circle */
+  box-shadow: 0 0 10px 5px rgba(0, 0, 0, 0.5); /* Add a box shadow */
+  transition: box-shadow 0.3s ease; /* Add a transition effect */
+}
+
+.user-profile img {
+  cursor: pointer;
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Ensure the image covers the entire circle */
+}
+.user-profile:hover {
+  box-shadow: 0 0 20px 10px rgba(0, 0, 0, 0.7); /* Adjusted box shadow on hover */
+}
+.container {
+  position: relative;
+  height: 100vh;
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+.arrow-button {
+  position: fixed;
+  top: 10%;
+  transform: translateY(-50%);
+  border-radius: 10%;
+  background-color: #007bff;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease-in-out;
+  text-decoration: none;
+  display: inline-block;
+  padding: 8px 16px;
+  width: fit-content;
+}
+.arrow-button:hover{
+  background-color: #ddd;
+
+}
+.arrow-button.left {
+  left: 10px;
+}
+.arrow-button.right {
+  right: 10px;
+}
+
+

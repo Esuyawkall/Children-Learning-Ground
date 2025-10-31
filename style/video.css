@@ -1,0 +1,105 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-image: url(photo_2024-05-09_15-17-44.jpg);
+    background-repeat: no-repeat;
+    background-size: cover; /* Cover the entire screen */
+
+}
+header {
+    background-color: #333;
+    color: #fff;
+    padding: 10px;
+    text-align: center;
+    display: flex;
+}
+.container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 20px;
+}
+.video-container {
+    display: flex;
+    align-items: center;
+    margin: 10px;
+    padding: 10px;
+    background-color: rgba(51, 51, 51, 0.5); /* #333 color with 50% transparency */
+    border-radius: 5px; /* Rounded corners */
+    transition: background-color 0.3s ease; /* Smooth transition for background color change */
+    border-radius: 10px;
+    }
+
+.video-container:hover {
+    cursor: pointer;
+    background-color: #eaeaea; /* Change background color on hover */
+}
+
+.video-container:active {
+    cursor: grabbing;
+}
+
+.video-details {
+    flex: 1; /* Take remaining space */
+}
+
+.video-title {
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.video-description {
+    font-size: 14px;
+    color: #666;
+}
+
+#mainVideo {
+    flex: 0 0 70%;
+    margin-bottom: 20px;
+    border-radius: 5px;
+}
+
+#mainVideo img {
+    width: 100%;
+    border-radius: 5px;
+    border: 3px solid green;
+    box-sizing: border-box;
+}
+
+#videoList {
+    flex: 0 0 30%; /* Adjust as needed */
+    max-width: 300px; /* Adjust as needed */
+}
+
+img {
+    border-radius: 5px;
+}
+
+h3 {
+    margin: 20px;
+}
+
+.video p {
+    font-size: 14px;
+}
+
+#mainFrame {
+    border-radius: 10px;
+    width: 100%;
+    max-width: 860px; 
+    height: 420px;
+}
+
+iframe {
+    border-radius: 10px;
+}
+
+.more {
+    display: inline-block;
+    text-align: right;
+    color: white;
+    font-size:x-large;
+    width: 45%;
+    margin-right: 200px;
+}

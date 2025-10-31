@@ -1,0 +1,1289 @@
+body{
+  font-family: "Madimi One", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+  background-image: url('../image/pexels-magda-ehlers-1337387.jpg');
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+.user-profile {
+  position: absolute;
+  top: 20px; /* Adjust top position */
+  right: 20px; /* Adjust right position */
+  margin-right: 30px;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  overflow: hidden; /* Ensure the image stays within the circle */
+  box-shadow: 0 0 10px 5px rgba(0, 0, 0, 0.5); /* Add a box shadow */
+  transition: box-shadow 0.3s ease; /* Add a transition effect */
+}
+
+.user-profile img {
+  cursor: pointer;
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Ensure the image covers the entire circle */
+}
+.user-profile:hover {
+  box-shadow: 0 0 20px 10px rgba(0, 0, 0, 0.7); /* Adjusted box shadow on hover */
+}
+header{
+  width: 1200px;
+  max-width: 90%;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 50px 1fr 50px;
+  grid-template-rows: 50px;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  z-index: 100;
+}
+header .logo{
+  font-weight: bold;
+}
+header .menu{
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  font-weight: 600;
+}
+.menu a{
+  text-decoration: none;
+  color: var(--black);
+  font-size:25px;
+  font-weight: 700;
+  transition: all .5s;
+  padding: 5px 3px;
+  border-radius: 10px;
+}
+.menu a:hover{
+  background: #66c20a;
+  letter-spacing: 1.3px;
+}
+.search{
+display: flex;
+gap: 20px;
+}
+input[type=text], input[type=password] {
+width: 100%;
+padding: 12px 20px;
+margin: 8px 0;
+display: inline-block;
+border: 1px solid #ccc;
+box-sizing: border-box;
+}
+/* Set a style for all buttons */
+button {
+background-color: #04AA6D;
+color: white;
+padding: 10px 20px;
+margin: 8px 0;
+border: none;
+cursor: pointer;
+width: 100%;
+border-radius: 7px;
+}
+
+button:hover {
+opacity: 0.8;
+}
+
+/* Extra styles for the cancel button */
+.cancelbtn {
+width: auto;
+padding: 10px 18px;
+background-color: var(--dodger);
+}
+.contain{
+padding: 12px;
+}
+
+/* Center the image and position the close button */
+.imgcontainer {
+text-align: center;
+margin: 24px 0 12px 0;
+position: relative;
+}
+
+img.avatar {
+width: 40%;
+border-radius: 50%;
+}
+
+.containerr {
+padding: 16px;
+}
+
+span.psw {
+float: right;
+padding-top: 16px;
+}
+/* The Modal (background) */
+.modal {
+display: none; /* Hidden by default */
+position: fixed; /* Stay in place */
+z-index: 100;
+left: 0;
+top: 0;
+width: 100%; /* Full width */
+height: 100%; /* Full height */
+overflow: auto; /* Enable scroll if needed */
+background-color: rgb(0,0,0); /* Fallback color */
+background-color: rgba(0,0,0,0.4);
+backdrop-filter: blur(5px); /* Black w/ opacity */
+padding-top: 60px;
+}
+
+/* Modal Content/Box */
+.modal-content {
+background-color: #fefefe;
+margin: 5% auto 15% auto; /* 5% from the top, 15% from the bottom and centered */
+border: 1px solid #888;
+border-radius: 15px;
+background: transparent;
+backdrop-filter: blur(10px);
+overflow: hidden;
+width: 30%; /* Could be more or less, depending on screen size */
+}
+
+/* The Close Button (x) */
+.close {
+position: absolute;
+right: 25px;
+top: 0;
+color:var(--white);
+font-size: 35px;
+font-weight: bold;
+}
+
+.close:hover,
+.close:focus {
+color: red;
+cursor: pointer;
+}
+
+/* Add Zoom Animation */
+.animate {
+-webkit-animation: animatezoom 0.6s;
+animation: animatezoom 0.6s
+}
+
+@-webkit-keyframes animatezoom {
+from {-webkit-transform: scale(0)} 
+to {-webkit-transform: scale(1)}
+}
+
+@keyframes animatezoom {
+from {transform: scale(0)} 
+to {transform: scale(1)}
+}
+
+/* Change styles for span and cancel button on extra small screens */
+@media screen and (max-width: 300px) {
+span.psw {
+   display: block;
+   float: none;
+}
+.cancelbtn {
+   width: 100%;
+}
+}
+.progress-section {
+    margin-top: 50px;
+    padding: 20px;
+    background-color: #f3f3f3;
+}
+.progress-section h2{
+    margin: 0 auto;
+    text-align: center;
+    padding-top: 5%;
+    font-size: 50px;
+}
+.progress-section p{
+  margin: 0 auto;
+    text-align: center;
+    padding-top: 2%;
+    font-size: 30px;
+}
+.reward-section h2{
+  margin: 0 auto;
+  text-align: center;
+  padding-top: 5%;
+  font-size: 50px;
+}
+.reward-section p{
+margin: 0 auto;
+  text-align: center;
+  padding-top: 2%;
+  font-size: 30px;
+}
+.reward-section {
+    margin-top: 50px;
+    padding: 20px;
+    background-color: #f3f3f3;
+}
+.hero-section {
+    text-align: center;
+    padding: 50px;
+    background-color: #f3f3f3;
+}
+#hsection{
+  background-color: #FFF67E;
+  margin-left: 20px;
+  margin-right: 20px;
+  margin-top: 20px;
+}
+#hsection h1{
+  padding-top: 0%;
+  color: #333;
+  font-size: 50px;
+}
+#hsection h3{
+  padding-top: 10px;
+}
+.clg-logo{
+    position: absolute;
+    top: 60px; /* Adjust top position */
+    left: 40px; /* Adjust right position */
+    margin-left: 30px;
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    overflow: hidden; /* Ensure the image stays within the circle */
+    box-shadow: 0 0 10px 5px rgba(53, 188, 133, 0.7); /* Add a box shadow */
+    transition: box-shadow 0.3s ease; /* Add a transition effect */
+}
+  
+.clg-logo img {
+  cursor: pointer;
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Ensure the image covers the entire circle */
+}
+.clg-logo:hover {
+  box-shadow: 0 0 20px 10px rgba(246, 42, 102, 1); /* Adjusted box shadow on hover */
+}
+
+
+.cta-button {
+    display: inline-block;
+    padding: 10px 20px;
+    margin: 0 10px;
+    background-color: #4CAF50;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+}
+
+.cta-button:hover {
+    background-color: #45a049;
+}
+
+#service{
+    margin: 0 auto;
+    text-align: center;
+    }
+.mservice{
+  background-image: url('../image/maths\ \(1\).png'), 
+                    url('../image/calculator\ \(1\).png'),
+                    url('../image/puzzle.png'),
+                    url('../image/tools.png'),
+                    url('../image/shapes.png');
+    background-size: 80px;
+    box-sizing:border-box;
+    background-repeat: no-repeat; 
+    background-origin: content-box; /* Ensure that background images are applied to the content box */
+}
+.mservice{
+  background-position:
+    top 20px right 20px,
+    top 20px left 20px,
+    top 20px center,
+    top 20px right 500px,
+    top 20px left 500px;
+}
+.mservice h1{
+  
+}
+.sservice{
+  background-image: url('../image/solar-system.png'), 
+                      url('../image/space\ 2.png'),
+                      url('../image/planet-earth.png'),
+                      url('../image/whale.png'),
+                      url('../image/sea-turtle.png');
+    background-size: 80px;
+    box-sizing:border-box;
+    background-repeat: no-repeat; 
+    background-origin: content-box; /* Ensure that background images are applied to the content box */
+}
+.sservice{
+  background-position:
+    top 20px right 20px,
+    top 20px left 20px,
+    top 20px center,
+    top 20px right 500px,
+    top 20px left 500px;
+}
+.sservice h1{
+
+}
+.eservice{
+  background-image: url('../image/communication.png'), 
+                      url('../image/reading.png'),
+                      url('../image/e.png'),
+                      url('../image/icons8-verb-100.png'),
+                      url('../image/icons8-noun-100.png');
+    background-size: 80px;
+    box-sizing:border-box;
+    background-repeat: no-repeat; 
+    background-origin: content-box; /* Ensure that background images are applied to the content box */
+}
+.eservice{
+  background-position:
+    top 20px right 20px,
+    top 20px left 20px,
+    top 20px center,
+    top 20px right 500px,
+    top 20px left 500px;
+}
+.eservice h1{
+
+}
+.aservice{
+  background-image: url('../image/maths\ \(1\).png'), 
+                      url('../image/div1.png'),
+                      url('../image/puzzle.png'),
+                      url('../image/tools.png'),
+                      url('../image/shapes.png');
+    background-size: 50px;
+    box-sizing:border-box;
+    background-repeat: no-repeat; 
+    background-origin: content-box; /* Ensure that background images are applied to the content box */
+}
+.aservice{
+  background-position:
+    top 20px right 20px,
+    top 20px left 20px,
+    top 20px center,
+    top 20px right 500px,
+    top 20px left 500px;
+}
+.aservice h1{
+
+}
+#service h1{
+    padding-top: 5%;
+    font-size: 50px;
+}
+.wrapperd{
+    display: grid;
+    margin: 3% auto;
+    grid-gap: 20px;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    padding: 10% 0;
+    text-align: center;
+           
+  }
+#mwrapperd{
+  background-color: #FFD933;
+  background-image: linear-gradient(to right, #FFD933); /* Gradient from #FFD933 to #F62A66 */
+  box-shadow: 0 0 20px 10px rgba(246, 42, 102, 1); /* Glowing effect */
+  background-image: url('../image/icons8-numbers-100.png'), 
+    url('../image/calculator\ \(2\).png'),
+    url('../image/math.png'),
+    url('../image/mathematics-symbol.png'),
+    url('../image/math-book.png'),
+    url('../image/mathematics.png'),
+    url('../image/mull.png'),
+    url('../image/rubik.png'),
+    url('../image/think\ \(3\).png'),
+    url('../image/think\ \(2\).png');
+  background-size: 80px;
+  box-sizing:border-box;
+  background-repeat: no-repeat; 
+  background-origin: content-box; /* Ensure that background images are applied to the content box */
+
+}
+#mwrapperd{
+    background-position:
+      top 300px right 20px,
+      top 300px left 20px,
+      top 300px center,
+      bottom 300px right 20px,
+      bottom 300px left 20px,
+      bottom 300px center,
+      top 300px right 500px,
+      top 300px left 500px,
+      bottom 300px right 500px,
+      bottom 300px left 500px ;
+  }
+  #swrapperd{
+    background-color: #A3DA8D;
+    background-image: linear-gradient(to bottom, #A3DA8D); /* Gradient from #FFD933 to #F62A66 */
+    box-shadow: 0 0 20px 10px  rgba(53, 188, 133, 0.7); /* Glowing effect */
+    background-image: url('../image/cycle.png'), 
+      url('../image/ecosystem\ \(2\).png'),
+      url('../image/cow.png'),
+      url('../image/ecosystem\ \(3\).png'),
+      url('../image/forest\ \(1\).png'),
+      url('../image/monkey.png'),
+      url('../image/planets.png'),
+      url('../image/save-the-planet.png'),
+      url('../image/seasonal.png'),
+      url('../image/space.png');
+    background-size: 80px;
+    box-sizing:border-box;
+    background-repeat: no-repeat; 
+    background-origin: content-box; /* Ensure that background images are applied to the content box */
+  
+  }
+  #swrapperd{
+    background-position:
+      top 300px right 20px,
+      top 300px left 20px,
+      top 300px center,
+      bottom 300px right 20px,
+      bottom 300px left 20px,
+      bottom 300px center,
+      top 300px right 500px,
+      top 300px left 500px,
+      bottom 300px right 500px,
+      bottom 300px left 500px ;
+    }
+    #ewrapperd{
+      background-color: #41C9E2;
+      background-image: linear-gradient(to right, #41C9E2); /* Gradient from #FFD933 to #F62A66 */
+      box-shadow: 0 0 20px 10px rgba(0, 141, 218, 0.5); /* Glowing effect */
+      background-image: url('../image/a\ \(1\).png'), 
+        url('../image/a.png'),
+        url('../image/education\ \(1\).png'),
+        url('../image/eng\ \(2\).png'),
+        url('../image/hello.png'),
+        url('../image/language.png'),
+        url('../image/kindergarten.png'),
+        url('../image/reading\ \(1\).png'),
+        url('../image/icons8-adjective-100.png'),
+        url('../image/i.png');
+      background-size: 80px;
+      box-sizing:border-box;
+      background-repeat: no-repeat; 
+      background-origin: content-box; /* Ensure that background images are applied to the content box */
+    
+    }
+    #ewrapperd{
+      background-position:
+      top 300px right 20px,
+      top 300px left 20px,
+      top 300px center,
+      bottom 300px right 20px,
+      bottom 300px left 20px,
+      bottom 300px center,
+      top 300px right 500px,
+      top 300px left 500px,
+      bottom 300px right 500px,
+      bottom 300px left 500px ;
+      }
+      #awrapperd{
+        background-color: #FFFC9B;
+        background-image: linear-gradient(to right, #FFD933); /* Gradient from #FFD933 to #F62A66 */
+        box-shadow: 0 0 20px 10px rgba(153, 100, 69, 0.7); /* Glowing effect */
+        background-image: url('../image/brain.png'), 
+          url('../image/quiz.png'),
+          url('../image/quiz (1).png'),
+          url('../image/quiz (2).png'),
+          url('../image/speech-bubble.png'),
+          url('../image/quiz (4).png'),
+          url('../image/trophy.png'),
+          url('../image/answer.png'),
+          url('../image/ask.png'),
+          url('../image/idea.png');
+        background-size: 80px;
+        box-sizing:border-box;
+        background-repeat: no-repeat; 
+        background-origin: content-box; /* Ensure that background images are applied to the content box */
+      
+      }
+      #awrapperd{
+        background-position:
+        top 300px right 20px,
+        top 300px left 20px,
+        top 300px center,
+        bottom 300px right 20px,
+        bottom 300px left 20px,
+        bottom 300px center,
+        top 300px right 500px,
+        top 300px left 500px,
+        bottom 300px right 500px,
+        bottom 300px left 500px ;
+      }
+
+  @media (max-width: 700px) {
+    .wrapperd{
+      margin: 200px auto;
+    }
+  }
+  .wrapperd .box{
+    width: 350px;
+    margin: 0 auto;
+    position: relative;
+    perspective: 1000px;
+
+  }
+  .wrapperd .box .front-face{
+    background: #fff;
+    height: 220px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    box-shadow: 0px 5px 20px 0px rgba(0, 81, 250, 0.1);
+    transition: all 0.5s ease;
+  }
+#mfrontface{
+  background: #F62A66;
+  }
+#mbackface{
+    background: linear-gradient(-135deg,#FEFFC2, #FFD2A5, #D38CAD);
+  }
+#sfrontface{
+    background: #FFF67E;
+    }
+#sbackface{
+    background: linear-gradient(-135deg, #FFF67E,#BFEA7C, #9BCF53, #416D19);
+    }
+#efrontface{
+    background: #F7EEDD;
+      }
+#ebackface{
+    background: linear-gradient(-135deg, #008DDA, #41C9E2,#ACE2E1,#F7EEDD);
+     }
+#afrontface{
+    background: #FFA447;
+    }
+#abackface{
+  background: linear-gradient(-135deg, #FFA447, #B7E5B4);
+  }
+  .box .front-face .icon{
+    height: 80px;
+    margin-bottom: 80px;
+  }
+  .box .front-face .icon i{
+    font-size: 65px;
+  }
+  .box .front-face span,
+  .box .back-face span{
+    font-size: 22px;
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+  .box .front-face .icon i,
+  .box .front-face span{
+    background: linear-gradient(-135deg,#07b69c, #6fb632);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .box .back-face{
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    height: 220px;
+    width: 100%;
+    padding: 30px;
+    color: #fff;
+    opacity: 0;
+    transform-style: preserve-3d;
+    backface-visibility: hidden;
+    transform: translateY(110px) rotateX(-90deg);
+    box-shadow: 0px 5px 20px 0px rgba(0, 81, 250, 0.1);
+    transition: all 0.5s ease;
+  }
+  .box .back-face p{
+    margin-top: 10px;
+    text-align: justify;
+  }
+  .box:hover .back-face{
+    opacity: 1;
+    transform: rotateX(0deg);
+  }
+  .box:hover .front-face{
+    opacity: 0;
+    transform: translateY(-110px) rotateX(90deg);
+  }
+.logos {
+    overflow: hidden;
+    padding: 60px 0;
+    background: white;
+    white-space: nowrap;
+    position: relative;
+  }
+  .logos:before,
+  .logos:after {
+    position: absolute;
+    top: 0;
+    width: 250px;
+    height: 100%;
+    content: "";
+    z-index: 2;
+  }
+  .logos:before {
+    left: 0;
+    background: linear-gradient(to left, rgba(255, 255, 255, 0), white);
+  }
+  .logos:after {
+    right: 0;
+    background: linear-gradient(to right, rgba(255, 255, 255, 0), white);
+  }
+  .logos:hover .logos-slide {
+    animation-play-state: paused;
+  }
+  .logos-slide {
+    display: inline-block;
+    animation: 35s slide infinite linear;
+  }
+  .logos-slide img {
+    height: 50px;
+    margin: 0 40px;
+  }
+  /* footer styles */
+  footer{
+    display: flex;
+    flex-wrap: wrap;
+    margin-top: auto;
+    background-color:var(--black);
+    padding: 60px 10%;
+}
+
+ul{
+    list-style: none;
+}
+
+.footer-col{
+    width: 25%;
+}
+
+.footer-col h4{
+    position: relative;
+    margin-bottom: 30px;
+    font-weight: 400;
+    font-size: 22px;
+    color: var(--white);
+    text-transform: capitalize;
+}
+
+.footer-col h4::before{
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    background-color: #27c0ac;
+    height: 2px;
+    width: 40px;
+}
+
+ul li:not(:last-child){
+    margin-bottom: 8px;
+}
+
+ul li a{
+    display: block;
+    font-size: 19px;
+    text-transform: capitalize;
+    color: #bdb6b6;
+    text-decoration: none;
+    transition: 0.4s;
+}
+
+ul li a:hover{
+    color: white;
+    padding-left: 2px;
+}
+
+.links a{
+    display: inline-block;
+    height: 44px;
+    width: 44px;
+    color: white;
+    background-color: rgba(188, 214, 40, 0.8);
+    margin: 0 8px 8px 0;
+    text-align: center;
+    line-height: 44px;
+    border-radius: 50%;
+    transition: all .5s;
+}
+.links a:hover:first-child{
+    background:  #0a66c2;
+    color: var(--white);
+}
+.links a:hover:nth-child(2){
+    background: #1877F2 ;
+    color: var(--white);
+}
+.links a:hover:last-child{
+    background:linear-gradient(rgb(81, 91, 212), rgb(129, 52, 175), rgb(221, 42, 123),rgb(254, 218, 119),rgb(245, 133, 41)
+    );
+    color:var(--white);
+}
+.links a:hover{
+  transform: translateY(-8px);
+    color: #4d4f55;
+    background-color: white;
+}
+@media(max-width: 740px){
+    .footer-col{
+        width: 50%;
+        margin-bottom: 30px;
+        text-align: center;
+    }
+
+    .footer-col h4::before{
+        all: unset;
+    }
+}
+@media(max-width: 555px){
+    .footer-col{
+        width: 100%;
+    }
+}
+/*game section*/
+#game-section{
+  width: 80%;
+  margin: 0 auto;
+  text-align: center;
+  padding-top: 50px 0;
+  /*background: linear-gradient(to bottom, #3498db, #2980b9);*/
+  background: transparent;
+
+  }
+  #game-section h1{
+      font-size: 50px;
+  }
+  .containers{
+      width: 85%;
+      margin:50px auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(290px,1fr));
+      grid-gap: 35px;
+  }
+  .cards{
+      width: 330px;
+      background: #fff;
+      margin-bottom: 50px;
+      border-radius: 20px;
+      background: linear-gradient(to bottom, #a0d8ef, #82c0cc);
+      box-shadow: 0px 4px 8px 0px rgba(0, 0, 0, .2);
+      transition: all .5s;
+      -webkit-transition: all .5s;
+      -moz-transition: all .5s;
+      -o-transition: all .5s;
+  }
+  .image-section{
+    height: 320px;
+}
+.image-one{
+    background: url(../image/10-reasons-to-love-Maths.webp);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+}
+.image-g1{
+  background: url(../image/grade\ 1ma.png);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+}
+.image-n{
+  background: url(../image/number.webp);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+}
+.image-two{
+    background: url(../image/download.jpg);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+}
+.image-space{
+  background: url(../image/space\ 2.png);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  width: 130px;
+  height: 139px;
+  margin:  0px 10px 200px 100px;
+  padding-top: 0%;
+}
+.image-gas{
+  background: url(../image/co2.png);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  width: 130px;
+  height: 139px;
+  margin:  0px 10px 200px 100px;
+  padding-top: 0%;
+}
+.image-adj{
+  background: url(../image/adj\ 4.png);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+}
+.image-ff{
+  background: url(../image/ffff.webp);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+}
+.image-body{
+  background: url(../image/body.webp);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+}
+.image-body1{
+  background: url(../image/body1.webp);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+}
+.image-tri{
+  background: url(../image/tri.jpg);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+}
+.image-adv{
+  background: url(../image/adv1.png);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+}
+.image-adv1{
+  background: url(../image/adv1.png);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+}
+.image-gra{
+  background: url(../image/gra.png);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  width: 130px;
+  height: 139px;
+  margin:  0px 10px 200px 100px;
+  padding-top: 0%;
+}
+.image-ani{
+  background: url(../image/ani2.png);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+}
+.image-g2{
+  background: url(../image/subtraction.png);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+}
+.image-three{
+  background: url(../image/english-picture.jpg);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+}
+.image-g3{
+  background: url(../image/com.png);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+}
+.image-lisn{
+  background: url(../image/listening\ \(1\).png);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  width: 130px;
+  height: 139px;
+  margin:  0px 10px 200px 100px;
+  padding-top: 0%;
+}
+.image-animal{
+  background: url(../image/dog.png);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  width: 130px;
+  height: 139px;
+  margin:  0px 10px 200px 100px;
+  padding-top: 0%;
+}
+
+.image-speak{
+  background: url(../image/speaking.png);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  width: 130px;
+  height: 139px;
+  margin:  0px 10px 200px 100px;
+  padding-top: 0%;
+}
+.image-matter{
+  background: url(../image/matter.png);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  width: 130px;
+  height: 139px;
+  margin:  0px 10px 200px 100px;
+  padding-top: 0%;
+}
+.image-science{
+  background: url(../image/science.png);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  width: 130px;
+  height: 139px;
+  margin:  0px 10px 200px 100px;
+  padding-top: 0%;
+}
+.image-write{
+  background: url(../image/write.png);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  width: 130px;
+  height: 139px;
+  margin:  0px 10px 200px 100px;
+  padding-top: 0%;
+}
+.image-div{
+  background: url(../image/div.png);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  width: 130px;
+  height: 139px;
+  margin:  0px 10px 200px 100px;
+  padding-top: 0%;
+}
+.image-add{
+  background: url(../image/add\ 1.png);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  width: 130px;
+  height: 139px;
+  margin:  0px 10px 200px 100px;
+  padding-top: 0%;
+}
+.image-sub{
+  background: url(../image/sub\ 3.png);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  width: 130px;
+  height: 139px;
+  margin:  0px 10px 200px 100px;
+  padding-top: 0%;
+}
+.image-com{
+  background: url(../image/com\ 2.png);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  width: 130px;
+  height: 139px;
+  margin:  0px 10px 200px 100px;
+  padding-top: 0%;
+}
+.image-time{
+  background: url(../image/time.png);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  width: 130px;
+  height: 139px;
+  margin:  0px 10px 200px 100px;
+  padding-top: 0%;
+}
+.image-mul{
+  background: url(../image/multiply.png);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  width: 130px;
+  height: 139px;
+  margin:  0px 10px 200px 100px;
+  padding-top: 0%;
+}
+.image-cli{
+  background: url(../image/climat.png);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  width: 130px;
+  height: 139px;
+  margin:  0px 10px 200px 100px;
+  padding-top: 0%;
+}
+.image-eng{
+  background: url(../image/enegy\ 2.png);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  width: 130px;
+  height: 139px;
+  margin:  0px 10px 200px 100px;
+  padding-top: 0%;
+}
+.image-eco{
+  background: url(../image/eco.png);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  width: 130px;
+  height: 139px;
+  margin:  0px 10px 200px 100px;
+  padding-top: 0%;
+}
+.image-com1{
+  background: url(../image/com\ 3.png);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  width: 130px;
+  height: 139px;
+  margin:  0px 10px 200px 100px;
+  padding-top: 0%;
+}
+.image-verb{
+  background: url(../image/vv.png);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  
+}
+.image-food{
+  background: url(../image/food.png);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  
+}
+.image-noun1{
+  background: url(../image/noun\ 5.png);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  
+}
+.image-mul2{
+  background: url(../image/mul.png);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  
+}
+.image-div1{
+  background: url(../image/div1.png);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  
+}
+.image-friut{
+  background: url(../image/friutsg.webp);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  
+}
+.image-mull{
+  background: url(../image/mull.png);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  
+}
+.image-flag{
+  background: url(../image/flagg.webp);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  
+}
+.image-an{
+  background: url(../image/animal.png);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  
+}
+.image-clock{
+  background: url(../image/clock.png);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  
+}
+.image-clock1{
+  background: url(../image/animalsgame.webp);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  
+}
+.image-zzz{
+  background: url(../image/zzz-removebg-preview.png);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  
+}
+
+.image-noun{
+  background: url(../image/noun\ 2.png);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  height: 300px;
+  width: 300px;
+  
+}
+.image-speech{
+  background: url(../image/speech\ 2.png);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  
+}
+.image-akukulu{
+  background: url(../image/akukulu.webp);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  
+}
+.image-berdo{
+  background: url(../image/berdo.webp);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  
+}
+.image-bere{
+  background: url(../image/bere.webp);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  
+}
+.image-four{
+background: url(../image/amgaric2.webp);
+background-repeat: no-repeat;
+background-position: center;
+background-size: cover;
+}
+.content{
+  padding: 15px 10px;
+  text-align: center;
+}
+.content h2{
+  letter-spacing: 1px;
+  
+}
+.content h3{
+  margin-top: 5px;
+  font-family: sans-serif;
+}
+.content p{
+  margin: 15px 0px;
+  font-size: 15px;
+  line-height: 1.3rem;
+  font-weight: 400;
+}
+.content a{
+  text-decoration: none;
+  display: inline-block;
+  padding: 8px 15px;
+  background: #66c20a;
+  transition: 1s ease;
+}
+.cards:hover{
+box-shadow: 0px 4px 8px 0px rgba(0, 0, 0, .5);
+transform: translateY(-20px);
+}
+.content a:hover{
+  background: #d4bb19;
+  color: #333;
+  letter-spacing: 1.3px;
+}
+
+
+.user-profile {
+  position: absolute;
+  top: 60px; /* Adjust top position */
+  right: 40px; /* Adjust right position */
+  margin-right: 30px;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  overflow: hidden; /* Ensure the image stays within the circle */
+  box-shadow: 0 0 10px 5px rgba(53, 188, 133, 0.7); /* Add a box shadow */
+  transition: box-shadow 0.3s ease; /* Add a transition effect */
+}
+
+.user-profile img {
+  cursor: pointer;
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Ensure the image covers the entire circle */
+}
+.user-profile:hover {
+  box-shadow: 0 0 20px 10px rgba(246, 42, 102, 1); /* Adjusted box shadow on hover */
+}
+.container {
+  position: relative;
+  height: 100vh;
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+.arrow-button {
+  position: fixed;
+  top: 10%;
+  transform: translateY(-50%);
+  border-radius: 10%;
+  background-color: #007bff;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease-in-out;
+  text-decoration: none;
+  display: inline-block;
+  padding: 8px 16px;
+  width: fit-content;
+}
+.arrow-button:hover{
+  background-color: #ddd;
+
+}
+.arrow-button.left {
+  left: 10px;
+}
+.arrow-button.right {
+  right: 10px;
+}
